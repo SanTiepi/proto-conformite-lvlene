@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Batiscan · Conformité LVLEne 2026</title>
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --teal-900: #0d3b38;
+      --teal-700: #0f5c56;
+      --teal-500: #1a8a80;
+      --teal-400: #21a99d;
+      --teal-100: #d4f0ee;
+      --teal-50:  #eefaf9;
+      --neutral-900: #1a1f1e;
+      --neutral-700: #374040;
+      --neutral-500: #5e6b6a;
+      --neutral-300: #b0bebe;
+      --neutral-100: #e8edec;
+      --neutral-50:  #f5f8f7;
+      --white: #ffffff;
+      --warning-bg:  #fef9ec;
+      --warning-border: #f5c842;
+      --error-bg:  #fef2f2;
+      --error-border: #f87171;
+      --error-text: #b91c1c;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: var(--font);
+      background: var(--neutral-50);
+      color: var(--neutral-900);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ───────────────────────────────────────────────────── */
+    .site-header {
+      background: linear-gradient(135deg, var(--teal-900) 0%, var(--teal-700) 100%);
+      color: var(--white);
+      padding: 28px 20px 32px;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .header-badge .dot {
+      width: 7px; height: 7px;
+      background: var(--teal-400);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .6; transform: scale(1.3); }
+    }
+
+    .site-header h1 {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+
+    .site-header h1 span {
+      color: var(--teal-400);
+    }
+
+    .site-header p {
+      font-size: clamp(.9rem, 3vw, 1.05rem);
+      color: rgba(255,255,255,.75);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* ─── LAYOUT ───────────────────────────────────────────────────── */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    main {
+      padding: 32px 0 60px;
+    }
+
+    /* ─── CARD ─────────────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--teal-500);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--neutral-100);
+    }
+
+    /* ─── FORM ─────────────────────────────────────────────────────── */
+    .form-card {
+      border-top: 3px solid var(--teal-500);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--neutral-700);
+      margin-bottom: 6px;
+    }
+
+    label .hint {
+      font-weight: 400;
+      color: var(--neutral-500);
+      font-size: .8rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--neutral-300);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--neutral-900);
+      background: var(--white);
+      transition: border-color .15s, box-shadow .15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--teal-500);
+      box-shadow: 0 0 0 3px rgba(26,138,128,.15);
+    }
+
+    input[type="text"]::placeholder,
+    input[type="number"]::placeholder {
+      color: var(--neutral-300);
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--neutral-500);
+      pointer-events: none;
+    }
+
+    .select-wrapper select {
+      padding-right: 36px;
+    }
+
+    .error-msg {
+      margin-top: 6px;
+      font-size: .8rem;
+      color: var(--error-text);
+      display: none;
+    }
+
+    .form-group.has-error input,
+    .form-group.has-error select {
+      border-color: var(--error-border);
+    }
+
+    .form-group.has-error .error-msg {
+      display: block;
+    }
+
+    /* ─── BUTTON ───────────────────────────────────────────────────── */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 24px;
+      margin-top: 24px;
+      background: linear-gradient(135deg, var(--teal-500) 0%, var(--teal-700) 100%);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform .12s, box-shadow .12s, opacity .12s;
+      letter-spacing: .01em;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary svg {
+      flex-shrink: 0;
+    }
+
+    /* ─── RÉSULTATS ────────────────────────────────────────────────── */
+    #results {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .4s ease, transform .4s ease;
+      pointer-events: none;
+    }
+
+    #results.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ─── Bloc CONCERNÉ ────────────────────────────────────────────── */
+    .result-concerne {
+      background: var(--teal-50);
+      border: 1.5px solid var(--teal-100);
+      border-left: 4px solid var(--teal-500);
+    }
+
+    .concern-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .concern-icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: var(--teal-500);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .concern-text h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal-900);
+      margin-bottom: 4px;
+    }
+
+    .concern-text p {
+      font-size: .875rem;
+      color: var(--neutral-700);
+    }
+
+    .address-highlight {
+      font-style: italic;
+      color: var(--teal-700);
+    }
+
+    /* ─── Bloc HORLOGE ─────────────────────────────────────────────── */
+    .deadline-bloc {
+      text-align: center;
+    }
+
+    .deadline-date {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--teal-700);
+      letter-spacing: -.02em;
+      margin: 8px 0 4px;
+    }
+
+    .deadline-label {
+      font-size: .8rem;
+      color: var(--neutral-500);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 20px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .countdown-cell {
+      background: var(--neutral-50);
+      border: 1.5px solid var(--neutral-100);
+      border-radius: var(--radius-sm);
+      padding: 14px 8px 10px;
+    }
+
+    .countdown-cell .value {
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--teal-700);
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+
+    .countdown-cell .unit {
+      display: block;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--neutral-500);
+      margin-top: 5px;
+    }
+
+    .countdown-tictac {
+      margin-top: 16px;
+      font-size: .8rem;
+      color: var(--neutral-500);
+      font-style: italic;
+    }
+
+    .countdown-tictac strong {
+      color: var(--teal-700);
+      font-style: normal;
+    }
+
+    /* ─── Bloc SUBSIDE ─────────────────────────────────────────────── */
+    .subside-amount {
+      text-align: center;
+      margin: 10px 0 6px;
+    }
+
+    .subside-range {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--teal-700);
+      letter-spacing: -.02em;
+    }
+
+    .subside-mention {
+      display: block;
+      font-size: .75rem;
+      color: var(--neutral-500);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .subside-detail {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--neutral-100);
+    }
+
+    .subside-detail p {
+      font-size: .8rem;
+      color: var(--neutral-600, #4a5554);
+      line-height: 1.5;
+    }
+
+    .subside-detail ul {
+      margin-top: 8px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .subside-detail li {
+      font-size: .8rem;
+      color: var(--neutral-700);
+      padding: 3px 0 3px 18px;
+      position: relative;
+    }
+
+    .subside-detail li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--teal-500);
+      font-size: .75rem;
+    }
+
+    .warning-box {
+      margin-top: 14px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: .8rem;
+      color: #7c5e0a;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    /* ─── Bloc TRAVAUX ─────────────────────────────────────────────── */
+    .travaux-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .travaux-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--neutral-100);
+    }
+
+    .travaux-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .travaux-rank {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .travaux-rank.p1 { background: var(--teal-700); }
+    .travaux-rank.p2 { background: var(--teal-500); }
+    .travaux-rank.p3 { background: var(--teal-400); }
+    .travaux-rank.p4 { background: var(--neutral-300); color: var(--neutral-700); }
+
+    .travaux-content strong {
+      display: block;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+      margin-bottom: 2px;
+    }
+
+    .travaux-content span {
+      font-size: .8rem;
+      color: var(--neutral-500);
+      line-height: 1.4;
+    }
+
+    /* ─── CTA ABONNEMENT ───────────────────────────────────────────── */
+    .cta-card {
+      background: linear-gradient(135deg, var(--teal-900) 0%, var(--teal-700) 100%);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      color: var(--white);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+    }
+
+    .cta-card::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+
+    .cta-eyebrow {
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--teal-400);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cta-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -.01em;
+    }
+
+    .cta-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+    }
+
+    .cta-features li {
+      font-size: .875rem;
+      color: rgba(255,255,255,.85);
+      padding: 5px 0 5px 22px;
+      position: relative;
+    }
+
+    .cta-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--teal-400);
+      font-weight: 700;
+    }
+
+    .btn-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--white);
+      color: var(--teal-700);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: -.01em;
+      position: relative;
+      z-index: 1;
+      transition: background .15s, color .15s;
+    }
+
+    .btn-cta:hover {
+      background: var(--teal-50);
+    }
+
+    .btn-cta .price {
+      color: var(--teal-500);
+    }
+
+    .btn-cta .proto-tag {
+      display: inline-block;
+      background: var(--teal-100);
+      color: var(--teal-700);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      padding: 2px 7px;
+      margin-left: 6px;
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────────────── */
+    .site-footer {
+      text-align: center;
+      padding: 20px 16px 40px;
+    }
+
+    .site-footer p {
+      font-size: .75rem;
+      color: var(--neutral-300);
+      max-width: 400px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ─── UTILITIES ────────────────────────────────────────────────── */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .mt-4 { margin-top: 4px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────────── */
+    @media (max-width: 380px) {
+      .countdown-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .countdown-cell .value { font-size: 1.5rem; }
+      .subside-range { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ────────────────── EN-TÊTE ────────────────── -->
+  <header class="site-header" role="banner">
+    <div class="header-badge">
+      <span class="dot" aria-hidden="true"></span>
+      Outil Batiscan
+    </div>
+    <h1>Batiscan · <span>Conformité LVLEne</span> 2026</h1>
+    <p>Vérifiez en 30 secondes si votre bâtiment est concerné par la nouvelle loi vaudoise sur l'assainissement énergétique.</p>
+  </header>
+
+  <!-- ────────────────── CONTENU PRINCIPAL ────────────────── -->
+  <main>
+    <div class="container">
+
+      <!-- FORMULAIRE -->
+      <section aria-labelledby="form-title">
+        <div class="card form-card">
+          <div class="card-title" id="form-title">Votre bâtiment</div>
+
+          <div class="form-group" id="fg-adresse">
+            <label for="adresse">
+              Adresse du bâtiment
+              <span class="hint">(pour personnaliser l'analyse)</span>
+            </label>
+            <input
+              type="text"
+              id="adresse"
+              name="adresse"
+              placeholder="ex : Rue de l'Avenir 12, 1000 Lausanne"
+              autocomplete="street-address"
+            />
+          </div>
+
+          <div class="form-group" id="fg-sre">
+            <label for="sre">
+              Surface de référence énergétique (SRE)
+              <span class="hint">en m²</span>
+            </label>
+            <input
+              type="number"
+              id="sre"
+              name="sre"
+              placeholder="ex : 850"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              aria-describedby="sre-error"
+            />
+            <div class="error-msg" id="sre-error" role="alert">
+              Veuillez saisir une surface valide (nombre entier supérieur à 0).
+            </div>
+          </div>
+
+          <div class="form-group" id="fg-chauffage">
+            <label for="chauffage">Agent énergétique de chauffage actuel</label>
+            <div class="select-wrapper">
+              <select id="chauffage" name="chauffage" aria-required="true">
+                <option value="" disabled selected>Sélectionner…</option>
+                <option value="fioul">Mazout / Fioul</option>
+                <option value="gaz">Gaz naturel</option>
+                <option value="pac">Pompe à chaleur</option>
+                <option value="bois">Bois / Pellets</option>
+                <option value="elec">Électrique direct</option>
+                <option value="cad">CAD / Réseau de chaleur</option>
+              </select>
+            </div>
+            <div class="error-msg" id="chauffage-error" role="alert">
+              Veuillez sélectionner l'agent énergétique de chauffage.
+            </div>
+          </div>
+
+          <div class="form-group" id="fg-annee">
+            <label for="annee">
+              Année de construction
+              <span class="hint">(optionnel — affine les travaux prioritaires)</span>
+            </label>
+            <input
+              type="number"
+              id="annee"
+              name="annee"
+              placeholder="ex : 1978"
+              min="1800"
+              max="2024"
+              step="1"
+              inputmode="numeric"
+              aria-describedby="annee-error"
+            />
+            <div class="error-msg" id="annee-error" role="alert">
+              Année invalide. Saisissez une année entre 1800 et 2024.
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn-primary"
+            id="btn-analyser"
+            aria-controls="results"
+          >
+            <!-- Icône analyse SVG -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Analyser ma conformité
+          </button>
+        </div>
+      </section>
+
+      <!-- RÉSULTATS -->
+      <section id="results" aria-live="polite" aria-label="Résultats de l'analyse">
+
+        <!-- 1. CONCERNÉ ? -->
+        <div class="card result-concerne" id="bloc-concerne">
+          <div class="card-title">1 · Bâtiment concerné ?</div>
+          <div class="concern-row">
+            <div class="concern-icon" aria-hidden="true">✅</div>
+            <div class="concern-text">
+              <h3>Oui — votre bâtiment est soumis à l'obligation d'assainissement LVLEne</h3>
+              <p id="concerne-detail">
+                La loi vaudoise sur l'énergie (LVLEne), en vigueur dès 2026, impose l'assainissement
+                énergétique à l'ensemble du parc immobilier cantonal.
+                <span class="address-highlight" id="address-display"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. HORLOGE LÉGALE -->
+        <div class="card" id="bloc-horloge">
+          <div class="card-title">2 · Échéance légale CECB</div>
+          <div class="deadline-bloc">
+            <div class="deadline-date" id="deadline-date">—</div>
+            <div class="deadline-label" id="deadline-label">Date limite d'obtention du CECB</div>
+            <div class="countdown-grid" role="timer" aria-label="Compte à rebours">
+              <div class="countdown-cell">
+                <span class="value" id="cd-annees">—</span>
+                <span class="unit">années</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="value" id="cd-mois">—</span>
+                <span class="unit">mois</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="value" id="cd-jours">—</span>
+                <span class="unit">jours</span>
+              </div>
+            </div>
+            <p class="countdown-tictac" id="tictac-msg"></p>
+          </div>
+        </div>
+
+        <!-- 3. SUBSIDE ESTIMÉ -->
+        <div class="card" id="bloc-subside">
+          <div class="card-title">3 · Subside cantonal estimé</div>
+          <div class="subside-amount">
+            <div class="subside-range" id="subside-range">—</div>
+            <span class="subside-mention">Estimation indicative — le montant réel dépend du dossier CECB+ et des programmes en vigueur</span>
+          </div>
+          <div class="subside-detail" id="subside-detail">
+            <!-- Rempli dynamiquement -->
+          </div>
+          <div class="warning-box" role="note">
+            <span aria-hidden="true">⚠️</span>
+            <span>
+              Ces montants sont des estimations basées sur des barèmes indicatifs cantonaux.
+              Seul un dossier CECB+ instruit par le Service de l'énergie (SEVEN) détermine
+              le subside effectif.
+            </span>
+          </div>
+        </div>
+
+        <!-- 4. TRAVAUX PRIORITAIRES -->
+        <div class="card" id="bloc-travaux">
+          <div class="card-title">4 · Travaux prioritaires</div>
+          <ul class="travaux-list" id="travaux-list" aria-label="Liste des travaux prioritaires">
+            <!-- Rempli dynamiquement -->
+          </ul>
+        </div>
+
+        <!-- CTA ABONNEMENT -->
+        <div class="cta-card" role="complementary" aria-label="Offre Suivi Conformité Batiscan">
+          <div class="cta-eyebrow">Nouveau · Service Batiscan</div>
+          <h2>Suivi Conformité Batiscan</h2>
+          <ul class="cta-features">
+            <li>Tableau de bord par bâtiment : obligation, échéance, statut</li>
+            <li>Alertes automatiques à chaque ouverture de programme de subsides</li>
+            <li>Calendrier des travaux planifié sur la durée (2026–2040)</li>
+            <li>Documents CECB et dossiers de demande centralisés</li>
+            <li>Rappels légaux avant les échéances cantonales</li>
+          </ul>
+          <button
+            type="button"
+            class="btn-cta"
+            aria-label="Activer le suivi conformité — prototype de démonstration, non fonctionnel"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="currentColor" stroke-width="2"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Activer le suivi
+            <span class="price">— dès 19 CHF/mois</span>
+            <span class="proto-tag">Proto</span>
+          </button>
+        </div>
+
+      </section><!-- /#results -->
+    </div><!-- /.container -->
+  </main>
+
+  <!-- ────────────────── PIED DE PAGE ────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <p>
+      <strong>Prototype de démonstration</strong> — chiffres indicatifs, non contractuel.<br />
+      Batiscan · Diagnostics énergétiques · Canton de Vaud · Suisse<br />
+      LVLEne = Loi vaudoise sur l'énergie (en vigueur 2026)
+    </p>
+  </footer>
+
+  <!-- ────────────────── SCRIPT LOGIQUE ────────────────── -->
+  <script>
+    /**
+     * Batiscan · Conformité LVLEne 2026
+     * Prototype statique — logique entièrement côté client, zéro backend.
+     *
+     * HEURISTIQUES (étiquetées "estimation" — non contractuelles) :
+     *  - Échéance CECB  : SRE > 750 m² → 2035-01-01 ; sinon → 2040-01-01
+     *  - Subside enveloppe : CHF 80–140 / m² de SRE (plafonné à 1'200 m²)
+     *  - Subside chauffage : +CHF 8'000–15'000 si agent fossile (fioul / gaz)
+     *  - Travaux prioritaires : déduits de l'agent énergétique + année de construction
+     */
+
+    'use strict';
+
+    // ── Références DOM ────────────────────────────────────────────
+    const btnAnalyser   = document.getElementById('btn-analyser');
+    const resultsEl     = document.getElementById('results');
+    const fgSre         = document.getElementById('fg-sre');
+    const fgChauffage   = document.getElementById('fg-chauffage');
+    const fgAnnee       = document.getElementById('fg-annee');
+
+    // ── Intervalles (pour le countdown) ───────────────────────────
+    let countdownInterval = null;
+
+    // ── Formatage CHF suisse (apostrophe comme séparateur de milliers) ─
+    function formatCHF(n) {
+      return Math.round(n).toLocaleString('fr-CH').replace(/ /g, '’');
+    }
+
+    // ── Validation formulaire ──────────────────────────────────────
+    function validate() {
+      let valid = true;
+
+      // SRE : obligatoire, nombre > 0
+      const sre = parseFloat(document.getElementById('sre').value);
+      if (!sre || sre <= 0 || isNaN(sre)) {
+        fgSre.classList.add('has-error');
+        valid = false;
+      } else {
+        fgSre.classList.remove('has-error');
+      }
+
+      // Chauffage : obligatoire
+      const chauffage = document.getElementById('chauffage').value;
+      if (!chauffage) {
+        fgChauffage.classList.add('has-error');
+        valid = false;
+      } else {
+        fgChauffage.classList.remove('has-error');
+      }
+
+      // Année : optionnelle mais si remplie doit être valide
+      const anneeVal = document.getElementById('annee').value;
+      if (anneeVal !== '') {
+        const annee = parseInt(anneeVal, 10);
+        if (isNaN(annee) || annee < 1800 || annee > 2024) {
+          fgAnnee.classList.add('has-error');
+          valid = false;
+        } else {
+          fgAnnee.classList.remove('has-error');
+        }
+      } else {
+        fgAnnee.classList.remove('has-error');
+      }
+
+      return valid;
+    }
+
+    // ── Calcul de l'échéance ───────────────────────────────────────
+    function getDeadline(sre) {
+      // Estimation : SRE > 750 m² → 1er janvier 2035 ; sinon 1er janvier 2040
+      return sre > 750
+        ? new Date('2035-01-01T00:00:00')
+        : new Date('2040-01-01T00:00:00');
+    }
+
+    // ── Calcul du countdown (années / mois / jours restants) ──────
+    function computeCountdown(deadline) {
+      const now = new Date();
+      if (now >= deadline) {
+        return { annees: 0, mois: 0, jours: 0, depasse: true };
+      }
+
+      // Différence en années et mois par arithmétique calendaire
+      let annees = deadline.getFullYear() - now.getFullYear();
+      let mois   = deadline.getMonth()    - now.getMonth();
+      let jours  = deadline.getDate()     - now.getDate();
+
+      if (jours < 0) {
+        mois--;
+        // Nombre de jours dans le mois précédent la deadline
+        const prevMonth = new Date(deadline.getFullYear(), deadline.getMonth(), 0);
+        jours += prevMonth.getDate();
+      }
+      if (mois < 0) {
+        annees--;
+        mois += 12;
+      }
+
+      return { annees, mois, jours, depasse: false };
+    }
+
+    // ── Estimation subside (heuristique transparente) ──────────────
+    function estimateSubside(sre, chauffage) {
+      /**
+       * Barème INDICATIF (estimation Batiscan, non contractuel) :
+       *  - Enveloppe thermique  : CHF 80 / m² (min) à CHF 140 / m² (max)
+       *    Surface plafonnée à 1'200 m² pour le calcul
+       *  - Remplacement chauffage fossile (mazout / gaz) :
+       *    +CHF 8'000 (min) à +CHF 15'000 (max) — forfait indicatif
+       * Source : barèmes indicatifs Programme Bâtiments + SEVEN Vaud, 2025.
+       */
+      const srePlafonee = Math.min(sre, 1200);
+
+      const enveloppeMin = srePlafonee * 80;
+      const enveloppeMax = srePlafonee * 140;
+
+      let chauffageMin = 0;
+      let chauffageMax = 0;
+
+      const fossilType = (chauffage === 'fioul' || chauffage === 'gaz');
+      if (fossilType) {
+        chauffageMin = 8000;
+        chauffageMax = 15000;
+      }
+
+      const totalMin = enveloppeMin + chauffageMin;
+      const totalMax = enveloppeMax + chauffageMax;
+
+      return {
+        totalMin,
+        totalMax,
+        enveloppeMin,
+        enveloppeMax,
+        chauffageMin,
+        chauffageMax,
+        hasFossil: fossilType,
+      };
+    }
+
+    // ── Libellé de l'agent énergétique ────────────────────────────
+    function chauffageLabel(val) {
+      const labels = {
+        fioul: 'Mazout / Fioul',
+        gaz:   'Gaz naturel',
+        pac:   'Pompe à chaleur',
+        bois:  'Bois / Pellets',
+        elec:  'Électrique direct',
+        cad:   'CAD / Réseau de chaleur',
+      };
+      return labels[val] || val;
+    }
+
+    // ── Travaux prioritaires (heuristique) ────────────────────────
+    function buildTravaux(sre, chauffage, annee) {
+      /**
+       * Ordre de priorité déduit des entrées :
+       *  1. Chauffage fossile → remplacement production chaleur (priorité absolue)
+       *  2. Bâtiment ancien (< 1990) → isolation enveloppe
+       *  3. Bâtiment très ancien (< 1970) → fenêtres & ponts thermiques
+       *  4. Électrique direct → pompe à chaleur (haute prio quand pas fossile)
+       *  5. Grande surface (> 750 m²) → gestion technique du bâtiment (GTB)
+       */
+      const travaux = [];
+      let rang = 1;
+
+      const fossilType = (chauffage === 'fioul' || chauffage === 'gaz');
+      const ancienPre90 = annee && annee < 1990;
+      const treAncien   = annee && annee < 1970;
+
+      if (fossilType) {
+        travaux.push({
+          rang: rang++,
+          titre: 'Remplacement de la production de chaleur fossile',
+          detail: `Votre chauffage au ${chauffageLabel(chauffage)} est ciblé en priorité par la LVLEne. Passage à une pompe à chaleur, au bois ou au raccordement CAD préconisé.`,
+        });
+      }
+
+      if (ancienPre90) {
+        travaux.push({
+          rang: rang++,
+          titre: 'Isolation de l\'enveloppe (toiture, façades)',
+          detail: 'Un bâtiment antérieur à 1990 présente généralement une enveloppe sous-isolée. L\'isolation de la toiture et des façades est le levier le plus rentable sur la durée.',
+        });
+      }
+
+      if (treAncien) {
+        travaux.push({
+          rang: rang++,
+          titre: 'Remplacement des fenêtres et correction des ponts thermiques',
+          detail: 'Les menuiseries simples ou à double vitrage pré-1990 génèrent d\'importantes pertes calorifiques. Remplacement en triple vitrage recommandé.',
+        });
+      }
+
+      if (chauffage === 'elec') {
+        travaux.push({
+          rang: rang++,
+          titre: 'Remplacement du chauffage électrique direct par une pompe à chaleur',
+          detail: 'Le chauffage électrique direct est très énergivore. Son remplacement par une PAC réduit la consommation d\'électricité de 60 à 70 %.',
+        });
+      }
+
+      if (sre > 750) {
+        travaux.push({
+          rang: rang++,
+          titre: 'Mise en place d\'une gestion technique du bâtiment (GTB)',
+          detail: 'Pour une surface > 750 m², l\'installation d\'un système GTB (régulation automatisée) est souvent exigée ou fortement subventionnée.',
+        });
+      }
+
+      // Si pas assez de travaux identifiés, ajouter un générique
+      if (travaux.length === 0) {
+        travaux.push({
+          rang: rang++,
+          titre: 'Audit énergétique CECB+ complet',
+          detail: 'Première étape indispensable pour identifier les axes d\'assainissement prioritaires et constituer le dossier de subvention.',
+        });
+      }
+
+      if (travaux.length < 2) {
+        travaux.push({
+          rang: rang++,
+          titre: 'Audit énergétique CECB+ et plan d\'assainissement',
+          detail: 'Le dossier CECB+ est la base de tout dossier de subvention cantonal. Il documente l\'état initial et le programme de travaux.',
+        });
+      }
+
+      // Limiter à 4 postes max
+      return travaux.slice(0, 4);
+    }
+
+    // ── Lancement du countdown live ───────────────────────────────
+    function startCountdown(deadline) {
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      function update() {
+        const cd = computeCountdown(deadline);
+        document.getElementById('cd-annees').textContent = cd.depasse ? '0' : cd.annees;
+        document.getElementById('cd-mois').textContent   = cd.depasse ? '0' : cd.mois;
+        document.getElementById('cd-jours').textContent  = cd.depasse ? '0' : cd.jours;
+
+        if (!cd.depasse) {
+          // Calcul du total de jours restants pour le message
+          const msRestants = deadline - new Date();
+          const joursTotal = Math.ceil(msRestants / (1000 * 60 * 60 * 24));
+          const tictac = document.getElementById('tictac-msg');
+          tictac.innerHTML = `Soit <strong>${joursTotal.toLocaleString('fr-CH')}&nbsp;jours</strong> pour atteindre la conformité.`;
+        }
+      }
+
+      update();
+      countdownInterval = setInterval(update, 1000);
+    }
+
+    // ── Affichage des résultats ────────────────────────────────────
+    function afficherResultats(sre, chauffage, annee, adresse) {
+
+      // 1. Bloc Concerné
+      const adresseDisplay = document.getElementById('address-display');
+      if (adresse.trim()) {
+        adresseDisplay.textContent = ' · ' + adresse.trim();
+      } else {
+        adresseDisplay.textContent = '';
+      }
+
+      // 2. Bloc Horloge
+      const deadline = getDeadline(sre);
+      const year = deadline.getFullYear();
+      document.getElementById('deadline-date').textContent =
+        '1er janvier ' + year;
+      document.getElementById('deadline-label').textContent =
+        sre > 750
+          ? 'Échéance SRE > 750 m² (grande surface)'
+          : 'Échéance SRE ≤ 750 m² (petite surface)';
+      startCountdown(deadline);
+
+      // 3. Bloc Subside
+      const sub = estimateSubside(sre, chauffage);
+      document.getElementById('subside-range').textContent =
+        'CHF ' + formatCHF(sub.totalMin) + ' – ' + formatCHF(sub.totalMax);
+
+      const detailEl = document.getElementById('subside-detail');
+      let detailHTML = `
+        <p><strong>Décomposition indicative :</strong></p>
+        <ul>
+          <li>Assainissement enveloppe (isolation toiture / façades) :
+              CHF&nbsp;${formatCHF(sub.enveloppeMin)} – ${formatCHF(sub.enveloppeMax)}
+              <em>(~&nbsp;CHF&nbsp;80–140/m², SRE plafonnée à 1&#8239;200&nbsp;m²)</em>
+          </li>`;
+      if (sub.hasFossil) {
+        detailHTML += `
+          <li>Bonus remplacement chauffage fossile (${chauffageLabel(chauffage)}) :
+              CHF&nbsp;${formatCHF(sub.chauffageMin)} – ${formatCHF(sub.chauffageMax)}
+              <em>(forfait indicatif programme SEVEN/Programme Bâtiments)</em>
+          </li>`;
+      }
+      detailHTML += `</ul>`;
+      detailEl.innerHTML = detailHTML;
+
+      // 4. Bloc Travaux
+      const travaux = buildTravaux(sre, chauffage, annee);
+      const listEl  = document.getElementById('travaux-list');
+      const classMap = ['p1', 'p2', 'p3', 'p4'];
+      listEl.innerHTML = travaux.map((t, i) => `
+        <li class="travaux-item">
+          <div class="travaux-rank ${classMap[i] || 'p4'}" aria-label="Priorité ${t.rang}">P${t.rang}</div>
+          <div class="travaux-content">
+            <strong>${t.titre}</strong>
+            <span>${t.detail}</span>
+          </div>
+        </li>
+      `).join('');
+
+      // Révéler les résultats avec animation
+      resultsEl.classList.add('visible');
+
+      // Scroll doux vers les résultats
+      setTimeout(() => {
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    // ── Listener bouton ────────────────────────────────────────────
+    btnAnalyser.addEventListener('click', function () {
+      if (!validate()) {
+        // Scroller vers la première erreur
+        const firstError = document.querySelector('.has-error input, .has-error select');
+        if (firstError) {
+          firstError.focus();
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      const sre      = parseFloat(document.getElementById('sre').value);
+      const chauffage = document.getElementById('chauffage').value;
+      const anneeVal  = document.getElementById('annee').value;
+      const annee     = anneeVal ? parseInt(anneeVal, 10) : null;
+      const adresse   = document.getElementById('adresse').value;
+
+      afficherResultats(sre, chauffage, annee, adresse);
+    });
+
+    // ── Effacer l'erreur quand l'utilisateur modifie un champ ─────
+    document.getElementById('sre').addEventListener('input', function () {
+      fgSre.classList.remove('has-error');
+    });
+    document.getElementById('chauffage').addEventListener('change', function () {
+      fgChauffage.classList.remove('has-error');
+    });
+    document.getElementById('annee').addEventListener('input', function () {
+      fgAnnee.classList.remove('has-error');
+    });
+  </script>
+</body>
+</html>
