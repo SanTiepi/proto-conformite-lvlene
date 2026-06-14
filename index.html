@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Batiscan · Conformité LVLEne 2026</title>
+  <title>Mon obligation énergétique · Vaud 2027 · Batiscan</title>
   <style>
     /* ─── RESET & BASE ─────────────────────────────────────────────── */
     *, *::before, *::after {
@@ -16,12 +16,14 @@
     :root {
       --teal-900: #0d3b38;
       --teal-700: #0f5c56;
+      --teal-600: #147a70;
       --teal-500: #1a8a80;
       --teal-400: #21a99d;
       --teal-100: #d4f0ee;
       --teal-50:  #eefaf9;
       --neutral-900: #1a1f1e;
       --neutral-700: #374040;
+      --neutral-600: #4a5554;
       --neutral-500: #5e6b6a;
       --neutral-300: #b0bebe;
       --neutral-100: #e8edec;
@@ -49,6 +51,17 @@
       color: var(--neutral-900);
       line-height: 1.6;
       min-height: 100vh;
+    }
+
+    /* ─── BANDEAU DÉMO ─────────────────────────────────────────────── */
+    .demo-banner {
+      background: var(--warning-bg);
+      border-bottom: 1px solid var(--warning-border);
+      color: #7c5e0a;
+      text-align: center;
+      font-size: .76rem;
+      padding: 7px 16px;
+      font-weight: 600;
     }
 
     /* ─── HEADER ───────────────────────────────────────────────────── */
@@ -99,8 +112,8 @@
 
     .site-header p {
       font-size: clamp(.9rem, 3vw, 1.05rem);
-      color: rgba(255,255,255,.75);
-      max-width: 440px;
+      color: rgba(255,255,255,.78);
+      max-width: 460px;
       margin: 0 auto;
     }
 
@@ -220,6 +233,12 @@
       padding-right: 36px;
     }
 
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .error-msg {
       margin-top: 6px;
       font-size: .8rem;
@@ -286,20 +305,20 @@
       pointer-events: auto;
     }
 
-    /* ─── Bloc CONCERNÉ ────────────────────────────────────────────── */
-    .result-concerne {
+    /* ─── Bloc SYNTHÈSE ────────────────────────────────────────────── */
+    .result-synth {
       background: var(--teal-50);
       border: 1.5px solid var(--teal-100);
       border-left: 4px solid var(--teal-500);
     }
 
-    .concern-row {
+    .synth-row {
       display: flex;
       align-items: flex-start;
       gap: 14px;
     }
 
-    .concern-icon {
+    .synth-icon {
       flex-shrink: 0;
       width: 44px; height: 44px;
       background: var(--teal-500);
@@ -310,14 +329,14 @@
       font-size: 1.3rem;
     }
 
-    .concern-text h3 {
+    .synth-text h3 {
       font-size: 1rem;
       font-weight: 700;
       color: var(--teal-900);
       margin-bottom: 4px;
     }
 
-    .concern-text p {
+    .synth-text p {
       font-size: .875rem;
       color: var(--neutral-700);
     }
@@ -325,6 +344,110 @@
     .address-highlight {
       font-style: italic;
       color: var(--teal-700);
+    }
+
+    /* ─── Bloc FEUILLE DE ROUTE ────────────────────────────────────── */
+    .roadmap-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .roadmap-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--neutral-100);
+    }
+
+    .roadmap-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .roadmap-year {
+      flex-shrink: 0;
+      min-width: 66px;
+      text-align: center;
+      background: var(--neutral-50);
+      border: 1.5px solid var(--neutral-100);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+    }
+
+    .roadmap-year .y {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--teal-700);
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+
+    .roadmap-year .lbl {
+      display: block;
+      font-size: .58rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--neutral-500);
+      margin-top: 4px;
+    }
+
+    .roadmap-body { flex: 1; }
+
+    .roadmap-body strong {
+      display: block;
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+      margin-bottom: 3px;
+    }
+
+    .roadmap-body p {
+      font-size: .82rem;
+      color: var(--neutral-700);
+      line-height: 1.45;
+    }
+
+    .roadmap-source {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: .67rem;
+      color: var(--teal-600);
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: 100px;
+      padding: 2px 9px;
+      font-weight: 600;
+    }
+
+    .roadmap-lead {
+      display: inline-block;
+      margin-top: 7px;
+      margin-left: 6px;
+      font-size: .67rem;
+      color: var(--white);
+      background: var(--teal-500);
+      border-radius: 100px;
+      padding: 2px 9px;
+      font-weight: 700;
+    }
+
+    .roadmap-item.info {
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-top: 4px;
+    }
+
+    .roadmap-item.info .roadmap-year {
+      background: var(--teal-100);
+      border-color: var(--teal-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
     }
 
     /* ─── Bloc HORLOGE ─────────────────────────────────────────────── */
@@ -343,8 +466,6 @@
     .deadline-label {
       font-size: .8rem;
       color: var(--neutral-500);
-      text-transform: uppercase;
-      letter-spacing: .06em;
       margin-bottom: 20px;
     }
 
@@ -393,49 +514,23 @@
       font-style: normal;
     }
 
-    /* ─── Bloc SUBSIDE ─────────────────────────────────────────────── */
-    .subside-amount {
-      text-align: center;
-      margin: 10px 0 6px;
-    }
-
-    .subside-range {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--teal-700);
-      letter-spacing: -.02em;
-    }
-
-    .subside-mention {
-      display: block;
-      font-size: .75rem;
-      color: var(--neutral-500);
-      margin-top: 4px;
-      font-style: italic;
-    }
-
-    .subside-detail {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--neutral-100);
-    }
-
+    /* ─── Bloc SUBSIDES ────────────────────────────────────────────── */
     .subside-detail p {
-      font-size: .8rem;
-      color: var(--neutral-600, #4a5554);
+      font-size: .82rem;
+      color: var(--neutral-600);
       line-height: 1.5;
     }
 
     .subside-detail ul {
-      margin-top: 8px;
+      margin-top: 10px;
       padding-left: 0;
       list-style: none;
     }
 
     .subside-detail li {
-      font-size: .8rem;
+      font-size: .82rem;
       color: var(--neutral-700);
-      padding: 3px 0 3px 18px;
+      padding: 5px 0 5px 20px;
       position: relative;
     }
 
@@ -444,8 +539,10 @@
       position: absolute;
       left: 0;
       color: var(--teal-500);
-      font-size: .75rem;
+      font-weight: 700;
     }
+
+    .subside-detail li strong { color: var(--teal-700); }
 
     .warning-box {
       margin-top: 14px;
@@ -460,57 +557,7 @@
       align-items: flex-start;
     }
 
-    /* ─── Bloc TRAVAUX ─────────────────────────────────────────────── */
-    .travaux-list {
-      list-style: none;
-      padding: 0;
-    }
-
-    .travaux-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--neutral-100);
-    }
-
-    .travaux-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .travaux-rank {
-      flex-shrink: 0;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: .8rem;
-      font-weight: 800;
-      color: var(--white);
-    }
-
-    .travaux-rank.p1 { background: var(--teal-700); }
-    .travaux-rank.p2 { background: var(--teal-500); }
-    .travaux-rank.p3 { background: var(--teal-400); }
-    .travaux-rank.p4 { background: var(--neutral-300); color: var(--neutral-700); }
-
-    .travaux-content strong {
-      display: block;
-      font-size: .9rem;
-      font-weight: 700;
-      color: var(--neutral-900);
-      margin-bottom: 2px;
-    }
-
-    .travaux-content span {
-      font-size: .8rem;
-      color: var(--neutral-500);
-      line-height: 1.4;
-    }
-
-    /* ─── CTA ABONNEMENT ───────────────────────────────────────────── */
+    /* ─── CTA CECB ─────────────────────────────────────────────────── */
     .cta-card {
       background: linear-gradient(135deg, var(--teal-900) 0%, var(--teal-700) 100%);
       border-radius: var(--radius-lg);
@@ -553,6 +600,12 @@
       font-weight: 800;
       margin-bottom: 12px;
       letter-spacing: -.01em;
+    }
+
+    .cta-card .cta-lede {
+      font-size: .875rem;
+      color: rgba(255,255,255,.82);
+      margin-bottom: 16px;
     }
 
     .cta-features {
@@ -601,10 +654,6 @@
       background: var(--teal-50);
     }
 
-    .btn-cta .price {
-      color: var(--teal-500);
-    }
-
     .btn-cta .proto-tag {
       display: inline-block;
       background: var(--teal-100);
@@ -618,6 +667,32 @@
       margin-left: 6px;
     }
 
+    /* ─── Bloc SOURCES ─────────────────────────────────────────────── */
+    .sources-card .card-title { color: var(--neutral-500); }
+
+    .sources-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sources-list li { padding: 4px 0; }
+
+    .sources-list a {
+      color: var(--teal-700);
+      font-size: .8rem;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .sources-list a:hover { text-decoration: underline; }
+
+    .sources-note {
+      font-size: .75rem;
+      color: var(--neutral-500);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
     /* ─── FOOTER ───────────────────────────────────────────────────── */
     .site-footer {
       text-align: center;
@@ -627,7 +702,7 @@
     .site-footer p {
       font-size: .75rem;
       color: var(--neutral-300);
-      max-width: 400px;
+      max-width: 440px;
       margin: 0 auto;
       line-height: 1.5;
     }
@@ -642,28 +717,29 @@
       border: 0;
     }
 
-    .mt-4 { margin-top: 4px; }
-    .mt-8 { margin-top: 8px; }
-    .mt-16 { margin-top: 16px; }
-
     /* ─── RESPONSIVE ───────────────────────────────────────────────── */
     @media (max-width: 380px) {
       .countdown-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
       .countdown-cell .value { font-size: 1.5rem; }
-      .subside-range { font-size: 1.3rem; }
+      .field-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <!-- ────────────────── BANDEAU DÉMO ────────────────── -->
+  <div class="demo-banner" role="note">
+    Outil d'information gratuit — pas un avis juridique. Dates indicatives selon la loi vaudoise.
+  </div>
+
   <!-- ────────────────── EN-TÊTE ────────────────── -->
   <header class="site-header" role="banner">
     <div class="header-badge">
       <span class="dot" aria-hidden="true"></span>
-      Outil Batiscan
+      Outil Batiscan · gratuit
     </div>
-    <h1>Batiscan · <span>Conformité LVLEne</span> 2026</h1>
-    <p>Vérifiez en 30 secondes si votre bâtiment est concerné par la nouvelle loi vaudoise sur l'assainissement énergétique.</p>
+    <h1>Mon obligation <span>énergétique</span><br />Vaud 2027</h1>
+    <p>5 questions, et vous savez ce que la loi vaudoise vous demande, à quelle date, et les aides mobilisables. Loi adoptée le 3 février 2026.</p>
   </header>
 
   <!-- ────────────────── CONTENU PRINCIPAL ────────────────── -->
@@ -673,78 +749,113 @@
       <!-- FORMULAIRE -->
       <section aria-labelledby="form-title">
         <div class="card form-card">
-          <div class="card-title" id="form-title">Votre bâtiment</div>
+          <div class="card-title" id="form-title">Votre bâtiment · 5 questions</div>
 
-          <div class="form-group" id="fg-adresse">
-            <label for="adresse">
-              Adresse du bâtiment
-              <span class="hint">(pour personnaliser l'analyse)</span>
+          <!-- Q1 commune -->
+          <div class="form-group" id="fg-commune">
+            <label for="commune">
+              1. Commune
+              <span class="hint">(repère d'éventuelles aides communales)</span>
             </label>
             <input
               type="text"
-              id="adresse"
-              name="adresse"
-              placeholder="ex : Rue de l'Avenir 12, 1000 Lausanne"
-              autocomplete="street-address"
+              id="commune"
+              name="commune"
+              placeholder="ex : Morges"
+              autocomplete="address-level2"
             />
           </div>
 
-          <div class="form-group" id="fg-sre">
-            <label for="sre">
-              Surface de référence énergétique (SRE)
-              <span class="hint">en m²</span>
-            </label>
-            <input
-              type="number"
-              id="sre"
-              name="sre"
-              placeholder="ex : 850"
-              min="1"
-              step="1"
-              inputmode="numeric"
-              aria-describedby="sre-error"
-            />
-            <div class="error-msg" id="sre-error" role="alert">
-              Veuillez saisir une surface valide (nombre entier supérieur à 0).
-            </div>
-          </div>
-
-          <div class="form-group" id="fg-chauffage">
-            <label for="chauffage">Agent énergétique de chauffage actuel</label>
-            <div class="select-wrapper">
-              <select id="chauffage" name="chauffage" aria-required="true">
-                <option value="" disabled selected>Sélectionner…</option>
-                <option value="fioul">Mazout / Fioul</option>
-                <option value="gaz">Gaz naturel</option>
-                <option value="pac">Pompe à chaleur</option>
-                <option value="bois">Bois / Pellets</option>
-                <option value="elec">Électrique direct</option>
-                <option value="cad">CAD / Réseau de chaleur</option>
-              </select>
-            </div>
-            <div class="error-msg" id="chauffage-error" role="alert">
-              Veuillez sélectionner l'agent énergétique de chauffage.
-            </div>
-          </div>
-
+          <!-- Q2 année -->
           <div class="form-group" id="fg-annee">
-            <label for="annee">
-              Année de construction
-              <span class="hint">(optionnel — affine les travaux prioritaires)</span>
-            </label>
+            <label for="annee">2. Année de construction</label>
             <input
               type="number"
               id="annee"
               name="annee"
               placeholder="ex : 1978"
               min="1800"
-              max="2024"
+              max="2026"
               step="1"
               inputmode="numeric"
               aria-describedby="annee-error"
             />
             <div class="error-msg" id="annee-error" role="alert">
-              Année invalide. Saisissez une année entre 1800 et 2024.
+              Saisissez une année entre 1800 et 2026.
+            </div>
+          </div>
+
+          <!-- Q3 chauffage + année installation -->
+          <div class="form-group" id="fg-chauffage">
+            <label for="chauffage">3. Chauffage actuel</label>
+            <div class="field-row">
+              <div class="select-wrapper">
+                <select id="chauffage" name="chauffage" aria-required="true">
+                  <option value="" disabled selected>Type…</option>
+                  <option value="fioul">Mazout</option>
+                  <option value="gaz">Gaz naturel</option>
+                  <option value="elec">Électrique (résistance)</option>
+                  <option value="pac">Pompe à chaleur</option>
+                  <option value="bois">Bois / Pellets</option>
+                  <option value="cad">Réseau de chaleur (CAD)</option>
+                </select>
+              </div>
+              <input
+                type="number"
+                id="chauffage-annee"
+                name="chauffage-annee"
+                placeholder="Année install. (optionnel)"
+                min="1900"
+                max="2026"
+                step="1"
+                inputmode="numeric"
+                aria-label="Année de mise en service du chauffage (optionnel)"
+              />
+            </div>
+            <div class="error-msg" id="chauffage-error" role="alert">
+              Sélectionnez votre type de chauffage.
+            </div>
+          </div>
+
+          <!-- Q4 surface -->
+          <div class="form-group" id="fg-sre">
+            <label for="sre">
+              4. Surface chauffée approximative
+              <span class="hint">en m² (le seuil de 750 m² change vos obligations)</span>
+            </label>
+            <input
+              type="number"
+              id="sre"
+              name="sre"
+              placeholder="ex : 180"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              aria-describedby="sre-error"
+            />
+            <div class="error-msg" id="sre-error" role="alert">
+              Saisissez une surface valide (nombre entier supérieur à 0).
+            </div>
+          </div>
+
+          <!-- Q5 classe CECB -->
+          <div class="form-group" id="fg-cecb">
+            <label for="cecb">
+              5. Avez-vous déjà un CECB ?
+              <span class="hint">(la classe énergétique A→G)</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="cecb" name="cecb" aria-required="true">
+                <option value="" disabled selected>Sélectionner…</option>
+                <option value="abc">Oui — classe A, B ou C (performant)</option>
+                <option value="de">Oui — classe D ou E (moyen)</option>
+                <option value="f">Oui — classe F (mauvais)</option>
+                <option value="g">Oui — classe G (très mauvais)</option>
+                <option value="non">Non / je ne sais pas</option>
+              </select>
+            </div>
+            <div class="error-msg" id="cecb-error" role="alert">
+              Indiquez si vous avez un CECB.
             </div>
           </div>
 
@@ -754,13 +865,10 @@
             id="btn-analyser"
             aria-controls="results"
           >
-            <!-- Icône analyse SVG -->
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-              <path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M4 6h16M4 12h10M4 18h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            Analyser ma conformité
+            Voir ma feuille de route
           </button>
         </div>
       </section>
@@ -768,28 +876,30 @@
       <!-- RÉSULTATS -->
       <section id="results" aria-live="polite" aria-label="Résultats de l'analyse">
 
-        <!-- 1. CONCERNÉ ? -->
-        <div class="card result-concerne" id="bloc-concerne">
-          <div class="card-title">1 · Bâtiment concerné ?</div>
-          <div class="concern-row">
-            <div class="concern-icon" aria-hidden="true">✅</div>
-            <div class="concern-text">
-              <h3>Oui — votre bâtiment est soumis à l'obligation d'assainissement LVLEne</h3>
-              <p id="concerne-detail">
-                La loi vaudoise sur l'énergie (LVLEne), en vigueur dès 2026, impose l'assainissement
-                énergétique à l'ensemble du parc immobilier cantonal.
-                <span class="address-highlight" id="address-display"></span>
-              </p>
+        <!-- 1. SYNTHÈSE -->
+        <div class="card result-synth" id="bloc-synth">
+          <div class="card-title">1 · En clair</div>
+          <div class="synth-row">
+            <div class="synth-icon" id="synth-icon" aria-hidden="true">🧭</div>
+            <div class="synth-text">
+              <h3 id="synth-title">—</h3>
+              <p id="synth-detail">—</p>
             </div>
           </div>
         </div>
 
-        <!-- 2. HORLOGE LÉGALE -->
-        <div class="card" id="bloc-horloge">
-          <div class="card-title">2 · Échéance légale CECB</div>
+        <!-- 2. FEUILLE DE ROUTE -->
+        <div class="card" id="bloc-roadmap">
+          <div class="card-title">2 · Votre feuille de route datée</div>
+          <ul class="roadmap-list" id="roadmap-list" aria-label="Obligations datées"></ul>
+        </div>
+
+        <!-- 3. PROCHAINE ÉCHÉANCE -->
+        <div class="card" id="bloc-horloge" hidden>
+          <div class="card-title">3 · Prochaine échéance</div>
           <div class="deadline-bloc">
             <div class="deadline-date" id="deadline-date">—</div>
-            <div class="deadline-label" id="deadline-label">Date limite d'obtention du CECB</div>
+            <div class="deadline-label" id="deadline-label">—</div>
             <div class="countdown-grid" role="timer" aria-label="Compte à rebours">
               <div class="countdown-cell">
                 <span class="value" id="cd-annees">—</span>
@@ -808,58 +918,61 @@
           </div>
         </div>
 
-        <!-- 3. SUBSIDE ESTIMÉ -->
+        <!-- 4. SUBSIDES -->
         <div class="card" id="bloc-subside">
-          <div class="card-title">3 · Subside cantonal estimé</div>
-          <div class="subside-amount">
-            <div class="subside-range" id="subside-range">—</div>
-            <span class="subside-mention">Estimation indicative — le montant réel dépend du dossier CECB+ et des programmes en vigueur</span>
-          </div>
-          <div class="subside-detail" id="subside-detail">
-            <!-- Rempli dynamiquement -->
-          </div>
+          <div class="card-title">4 · Aides mobilisables</div>
+          <div class="subside-detail" id="subside-detail"></div>
           <div class="warning-box" role="note">
             <span aria-hidden="true">⚠️</span>
             <span>
-              Ces montants sont des estimations basées sur des barèmes indicatifs cantonaux.
-              Seul un dossier CECB+ instruit par le Service de l'énergie (SEVEN) détermine
-              le subside effectif.
+              Montants <strong>indicatifs</strong> (barèmes Programme Bâtiments 2026, en partie sources tierces).
+              Une demande doit être déposée <strong>avant</strong> le début des travaux sur
+              portal.leprogrammebatiments.ch/vd. Seul le Canton confirme le subside réel.
             </span>
           </div>
         </div>
 
-        <!-- 4. TRAVAUX PRIORITAIRES -->
-        <div class="card" id="bloc-travaux">
-          <div class="card-title">4 · Travaux prioritaires</div>
-          <ul class="travaux-list" id="travaux-list" aria-label="Liste des travaux prioritaires">
-            <!-- Rempli dynamiquement -->
-          </ul>
-        </div>
-
-        <!-- CTA ABONNEMENT -->
-        <div class="cta-card" role="complementary" aria-label="Offre Suivi Conformité Batiscan">
-          <div class="cta-eyebrow">Nouveau · Service Batiscan</div>
-          <h2>Suivi Conformité Batiscan</h2>
+        <!-- CTA CECB → BATISCAN -->
+        <div class="cta-card" role="complementary" aria-label="Faire établir son CECB avec Batiscan">
+          <div class="cta-eyebrow">Le point de départ</div>
+          <h2 id="cta-title">Besoin d'un CECB&nbsp;?</h2>
+          <p class="cta-lede" id="cta-lede">
+            Le CECB classe votre bâtiment et débloque les subventions. C'est la première brique de votre mise en conformité.
+          </p>
           <ul class="cta-features">
-            <li>Tableau de bord par bâtiment : obligation, échéance, statut</li>
-            <li>Alertes automatiques à chaque ouverture de programme de subsides</li>
-            <li>Calendrier des travaux planifié sur la durée (2026–2040)</li>
-            <li>Documents CECB et dossiers de demande centralisés</li>
-            <li>Rappels légaux avant les échéances cantonales</li>
+            <li>Diagnostic du bâtiment et classe énergétique A→G</li>
+            <li>Feuille de route des travaux (CECB+ avec scénarios chiffrés)</li>
+            <li>Dossier prêt pour les demandes de subvention</li>
           </ul>
           <button
             type="button"
             class="btn-cta"
-            aria-label="Activer le suivi conformité — prototype de démonstration, non fonctionnel"
+            aria-label="Demander un CECB à Batiscan — prototype de démonstration, non fonctionnel"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
               <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="currentColor" stroke-width="2"/>
               <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Activer le suivi
-            <span class="price">— dès 19 CHF/mois</span>
+            Demander un CECB à Batiscan
             <span class="proto-tag">Proto</span>
           </button>
+        </div>
+
+        <!-- 5. SOURCES -->
+        <div class="card sources-card">
+          <div class="card-title">Sources officielles</div>
+          <ul class="sources-list">
+            <li><a href="https://www.vd.ch/djes/nouvelle-loi-sur-lenergie" target="_blank" rel="noopener">vd.ch — Nouvelle loi sur l'énergie (LVLEne)</a></li>
+            <li><a href="https://www.vd.ch/djes/faq-loi-energie-2026" target="_blank" rel="noopener">vd.ch — FAQ officielle loi énergie 2026</a></li>
+            <li><a href="https://www.vd.ch/environnement/energie/legislation/chauffages-et-chauffe-eaux-electriques" target="_blank" rel="noopener">vd.ch — Chauffages et chauffe-eau électriques (DACCE)</a></li>
+            <li><a href="https://www.vd.ch/environnement/energie/legislation/reglement-sur-le-cecb" target="_blank" rel="noopener">vd.ch — Règlement sur le CECB</a></li>
+            <li><a href="https://portal.leprogrammebatiments.ch/vd" target="_blank" rel="noopener">Programme Bâtiments — portail des subventions VD</a></li>
+          </ul>
+          <p class="sources-note">
+            Dates issues du texte LVLEne adopté le 3 février 2026 (entrée en vigueur 2027) et du décret DACCE
+            (RSV 730.051, 2025). Certaines sources secondaires citent encore les dates du projet initial
+            (2035/2040) — ce sont d'anciennes valeurs.
+          </p>
         </div>
 
       </section><!-- /#results -->
@@ -869,366 +982,344 @@
   <!-- ────────────────── PIED DE PAGE ────────────────── -->
   <footer class="site-footer" role="contentinfo">
     <p>
-      <strong>Prototype de démonstration</strong> — chiffres indicatifs, non contractuel.<br />
-      Batiscan · Diagnostics énergétiques · Canton de Vaud · Suisse<br />
-      LVLEne = Loi vaudoise sur l'énergie (en vigueur 2026)
+      <strong>Prototype de démonstration</strong> — information générale, non contractuelle, ne remplace pas un conseil personnalisé.<br />
+      Batiscan · Diagnostics bâtiment · Canton de Vaud · Suisse<br />
+      LVLEne = Loi vaudoise sur l'énergie (entrée en vigueur 2027)
     </p>
   </footer>
 
   <!-- ────────────────── SCRIPT LOGIQUE ────────────────── -->
   <script>
     /**
-     * Batiscan · Conformité LVLEne 2026
-     * Prototype statique — logique entièrement côté client, zéro backend.
+     * Mon obligation énergétique · Vaud 2027 — prototype statique, 100% client-side.
      *
-     * HEURISTIQUES (étiquetées "estimation" — non contractuelles) :
-     *  - Échéance CECB  : SRE > 750 m² → 2035-01-01 ; sinon → 2040-01-01
-     *  - Subside enveloppe : CHF 80–140 / m² de SRE (plafonné à 1'200 m²)
-     *  - Subside chauffage : +CHF 8'000–15'000 si agent fossile (fioul / gaz)
-     *  - Travaux prioritaires : déduits de l'agent énergétique + année de construction
+     * Les échéances proviennent du texte LVLEne adopté le 03.02.2026 (en vigueur 2027)
+     * et du décret DACCE (chauffages/chauffe-eau électriques, RSV 730.051, 2025).
+     * Règles encodées (haute confiance sauf mention) :
+     *  - CECB obligatoire d'ici 2032 pour tout bâtiment construit avant 1986.
+     *  - Chauffage électrique à résistance : remplacement d'ici 2033 ; 2038 si CECB D/E ;
+     *    dispense provisoire (revue /3 ans) si A/B/C.
+     *  - Chauffage fossile (mazout/gaz) en fin de vie : remplacement d'ici 2042 (installé avant 2020)
+     *    ou 2047 (installé dès 2020) ; CECB obligatoire au remplacement (art. 39a, depuis 2017).
+     *  - Assainissement de l'enveloppe jusqu'à classe D : bâtiments >750 m² SRE, avant 1986,
+     *    classés G → 2037 / classés F → 2042. Les bâtiments <750 m² en sont exonérés.
+     *  - Subventions : Programme Bâtiments 2026, montants indicatifs (~20-30% des coûts).
      */
 
     'use strict';
 
-    // ── Références DOM ────────────────────────────────────────────
-    const btnAnalyser   = document.getElementById('btn-analyser');
-    const resultsEl     = document.getElementById('results');
-    const fgSre         = document.getElementById('fg-sre');
-    const fgChauffage   = document.getElementById('fg-chauffage');
-    const fgAnnee       = document.getElementById('fg-annee');
+    var btnAnalyser = document.getElementById('btn-analyser');
+    var resultsEl   = document.getElementById('results');
+    var countdownInterval = null;
 
-    // ── Intervalles (pour le countdown) ───────────────────────────
-    let countdownInterval = null;
+    var FG = {
+      annee:     document.getElementById('fg-annee'),
+      chauffage: document.getElementById('fg-chauffage'),
+      sre:       document.getElementById('fg-sre'),
+      cecb:      document.getElementById('fg-cecb')
+    };
 
-    // ── Formatage CHF suisse (apostrophe comme séparateur de milliers) ─
+    var CHAUFFAGE_LABEL = {
+      fioul: 'mazout', gaz: 'gaz naturel', elec: 'électrique à résistance',
+      pac: 'pompe à chaleur', bois: 'bois / pellets', cad: 'réseau de chaleur (CAD)'
+    };
+
     function formatCHF(n) {
-      return Math.round(n).toLocaleString('fr-CH').replace(/ /g, '’');
+      return Math.round(n).toLocaleString('fr-CH').replace(/ |\s/g, '’');
     }
 
-    // ── Validation formulaire ──────────────────────────────────────
+    // ── Validation ────────────────────────────────────────────────
     function validate() {
-      let valid = true;
+      var ok = true;
 
-      // SRE : obligatoire, nombre > 0
-      const sre = parseFloat(document.getElementById('sre').value);
+      var anneeVal = document.getElementById('annee').value;
+      var annee = parseInt(anneeVal, 10);
+      if (anneeVal === '' || isNaN(annee) || annee < 1800 || annee > 2026) {
+        FG.annee.classList.add('has-error'); ok = false;
+      } else { FG.annee.classList.remove('has-error'); }
+
+      if (!document.getElementById('chauffage').value) {
+        FG.chauffage.classList.add('has-error'); ok = false;
+      } else { FG.chauffage.classList.remove('has-error'); }
+
+      var sre = parseFloat(document.getElementById('sre').value);
       if (!sre || sre <= 0 || isNaN(sre)) {
-        fgSre.classList.add('has-error');
-        valid = false;
-      } else {
-        fgSre.classList.remove('has-error');
+        FG.sre.classList.add('has-error'); ok = false;
+      } else { FG.sre.classList.remove('has-error'); }
+
+      if (!document.getElementById('cecb').value) {
+        FG.cecb.classList.add('has-error'); ok = false;
+      } else { FG.cecb.classList.remove('has-error'); }
+
+      return ok;
+    }
+
+    // ── Construction de la feuille de route ───────────────────────
+    function buildRoadmap(d) {
+      // d : { annee, chauffage, chauffageAnnee, sre, cecb }
+      var items = [];
+      var av1986   = d.annee < 1986;
+      var av2000   = d.annee < 2000;
+      var grand    = d.sre > 750;
+      var fossile  = (d.chauffage === 'fioul' || d.chauffage === 'gaz');
+      var elec     = (d.chauffage === 'elec');
+      var classeG  = (d.cecb === 'g');
+      var classeF  = (d.cecb === 'f');
+      var classeDE = (d.cecb === 'de');
+      var classeABC= (d.cecb === 'abc');
+      var sansCecb = (d.cecb === 'non');
+
+      // A. Obligation CECB 2032 (avant 1986, pas encore de CECB)
+      if (av1986 && sansCecb) {
+        items.push({
+          year: 2032, badge: '2032', lbl: 'd’ici',
+          titre: 'Faire établir un CECB',
+          detail: 'Tout bâtiment construit avant 1986 devra disposer d’un Certificat énergétique cantonal (CECB) d’ici 2032. Il classe le bâtiment de A à G et conditionne la suite.',
+          source: 'LVLEne 2027', lead: true
+        });
+      } else if (sansCecb) {
+        items.push({
+          year: 2027, badge: '★', lbl: 'départ',
+          titre: 'Connaître votre classe énergétique (CECB)',
+          detail: 'Vous n’avez pas encore de CECB. Ce n’est pas obligatoire immédiatement pour un bâtiment d’après 1986, mais c’est le diagnostic qui chiffre tout le reste et débloque les subventions.',
+          source: 'Recommandé', lead: true, info: true
+        });
       }
 
-      // Chauffage : obligatoire
-      const chauffage = document.getElementById('chauffage').value;
-      if (!chauffage) {
-        fgChauffage.classList.add('has-error');
-        valid = false;
-      } else {
-        fgChauffage.classList.remove('has-error');
-      }
-
-      // Année : optionnelle mais si remplie doit être valide
-      const anneeVal = document.getElementById('annee').value;
-      if (anneeVal !== '') {
-        const annee = parseInt(anneeVal, 10);
-        if (isNaN(annee) || annee < 1800 || annee > 2024) {
-          fgAnnee.classList.add('has-error');
-          valid = false;
+      // B. Chauffage électrique à résistance (décret DACCE)
+      if (elec) {
+        if (classeABC) {
+          items.push({
+            year: 9990, badge: '⏸', lbl: 'dispense',
+            titre: 'Chauffage électrique — dispense provisoire',
+            detail: 'Bâtiment classé A, B ou C : dispense provisoire de remplacement, réévaluée tous les 3 ans. Une annonce au gestionnaire de réseau (GRD) reste requise.',
+            source: 'Décret DACCE (2025)', info: true
+          });
         } else {
-          fgAnnee.classList.remove('has-error');
+          var yElec = classeDE ? 2038 : 2033;
+          items.push({
+            year: yElec, badge: String(yElec), lbl: 'd’ici',
+            titre: 'Remplacer le chauffage / chauffe-eau électrique',
+            detail: 'Les chauffages et chauffe-eau électriques à résistance doivent être remplacés (par ex. par une pompe à chaleur)' +
+                    (classeDE ? ' — délai prolongé à 2038 pour un bâtiment classé D ou E.' : '.') +
+                    ' Environ 22’000 logements vaudois sont concernés. Une annonce au gestionnaire de réseau (GRD) est requise.',
+            source: 'Décret DACCE (RSV 730.051)'
+          });
         }
+      }
+
+      // C. Chauffage fossile en fin de vie
+      if (fossile) {
+        var yFoss = (d.chauffageAnnee && d.chauffageAnnee >= 2020) ? 2047 : 2042;
+        items.push({
+          year: yFoss, badge: String(yFoss), lbl: 'd’ici',
+          titre: 'Remplacer le chauffage au ' + CHAUFFAGE_LABEL[d.chauffage] + ' en fin de vie',
+          detail: 'En fin de vie, un chauffage fossile doit céder la place à un système renouvelable (PAC, bois, réseau de chaleur). Délai ' + yFoss +
+                  (yFoss === 2042 ? ' (installation d’avant 2020).' : ' (installation dès 2020).') +
+                  ' Dès 2027, toute nouvelle installation doit déjà intégrer une part d’énergie renouvelable.',
+          source: 'LVLEne 2027'
+        });
+        items.push({
+          year: yFoss - 0.1, badge: '⚑', lbl: 'au rempl.',
+          titre: 'CECB obligatoire lors du changement de chauffage',
+          detail: 'Remplacer un chauffage fossile déclenche l’obligation d’établir un CECB, à votre charge (règle en vigueur depuis 2017). Si l’enveloppe est classée F ou G, un CECB+ (audit avec scénarios chiffrés) est exigé.',
+          source: 'art. 39a LVLEne', lead: true
+        });
+      }
+
+      // D. Assainissement enveloppe (classe D), grands bâtiments F/G avant 1986
+      if (av1986 && grand && (classeF || classeG)) {
+        var yEnv = classeG ? 2037 : 2042;
+        items.push({
+          year: yEnv, badge: String(yEnv), lbl: 'd’ici',
+          titre: 'Assainir l’enveloppe jusqu’à la classe D',
+          detail: 'Grand bâtiment (>750 m²) construit avant 1986 et classé ' + (classeG ? 'G → échéance 2037.' : 'F → échéance 2042.') +
+                  ' Objectif : atteindre au moins la classe D (isolation toiture, façades, fenêtres).',
+          source: 'LVLEne 2027'
+        });
+      } else if (!grand && (classeF || classeG)) {
+        items.push({
+          year: 9991, badge: '✓', lbl: 'exonéré',
+          titre: 'Petit bâtiment : pas d’obligation d’isoler l’enveloppe',
+          detail: 'Bonne nouvelle : les bâtiments de moins de 750 m² ne sont pas soumis à l’obligation d’assainir l’enveloppe (classes F/G), à condition d’avoir un CECB et de ne pas conserver un chauffage fossile. L’effort porte alors sur le chauffage.',
+          source: 'LVLEne 2027', info: true
+        });
+      }
+
+      // Tri par année (les "info" 999x finissent en bas)
+      items.sort(function (a, b) { return a.year - b.year; });
+      return items;
+    }
+
+    // ── Synthèse personnalisée ────────────────────────────────────
+    function buildSynth(d, items) {
+      var real = items.filter(function (i) { return !i.info; });
+      var icon = '🧭', title, detail;
+
+      if (real.length === 0) {
+        icon = '✅';
+        title = 'Pas d’obligation imminente détectée';
+        detail = 'Avec ces réponses, aucune échéance contraignante ne ressort à court terme. Un CECB reste le meilleur moyen de le confirmer noir sur blanc.';
       } else {
-        fgAnnee.classList.remove('has-error');
+        var nearest = real[0].badge;
+        icon = (real.length >= 2) ? '⏳' : '🧭';
+        title = real.length + ' obligation' + (real.length > 1 ? 's' : '') + ' vous concerne' + (real.length > 1 ? 'nt' : '') +
+                ' — la plus proche : ' + nearest;
+        detail = 'Voici votre feuille de route datée selon la loi vaudoise. ' +
+                 'Chaque étape indique sa base légale ; les aides cantonales peuvent couvrir une bonne partie des coûts.';
       }
-
-      return valid;
+      return { icon: icon, title: title, detail: detail };
     }
 
-    // ── Calcul de l'échéance ───────────────────────────────────────
-    function getDeadline(sre) {
-      // Estimation : SRE > 750 m² → 1er janvier 2035 ; sinon 1er janvier 2040
-      return sre > 750
-        ? new Date('2035-01-01T00:00:00')
-        : new Date('2040-01-01T00:00:00');
+    // ── Estimation des aides ──────────────────────────────────────
+    function buildSubsides(d) {
+      var lines = [];
+      var fossile = (d.chauffage === 'fioul' || d.chauffage === 'gaz');
+      var elec    = (d.chauffage === 'elec');
+      var grand   = d.sre > 750;
+      var classeFG= (d.cecb === 'f' || d.cecb === 'g');
+      var av2000  = d.annee < 2000;
+
+      if (fossile || elec) {
+        lines.push('<li><strong>Pompe à chaleur</strong> — dès CHF 5’000 (air/eau, villa) ; jusqu’à CHF 20’000+ (sol/eau). <em>Mesure M-05 / M-06</em></li>');
+      }
+      if (elec) {
+        lines.push('<li><strong>Sortie du chauffage électrique</strong> — env. CHF 15’000 (logement <250 m²) ou CHF 60/m². <em>Mesure IP-19</em></li>');
+      }
+      if (grand && classeFG) {
+        var isoMin = Math.min(d.sre, 2000) * 40;
+        var isoMax = Math.min(d.sre, 2000) * 100;
+        lines.push('<li><strong>Isolation de l’enveloppe</strong> — env. CHF ' + formatCHF(isoMin) + ' à ' + formatCHF(isoMax) + ' (CHF 40-100/m², plafond 50% des coûts). <em>Mesure M-01</em></li>');
+      }
+      if (av2000) {
+        lines.push('<li><strong>CECB+ (audit avec scénarios)</strong> — subventionné ~CHF 1’000 pour l’habitat individuel (bâtiment avant 2000).</li>');
+      }
+      lines.push('<li>La <strong>déduction fiscale</strong> vaudoise s’ajoute aux subventions pour les travaux d’économie d’énergie.</li>');
+
+      var intro = '<p>Le <strong>Programme Bâtiments 2026</strong> (74 millions cantonaux + fédéraux) couvre en moyenne <strong>20 à 30%</strong> du coût des travaux. Selon votre situation :</p>';
+      return intro + '<ul>' + lines.join('') + '</ul>';
     }
 
-    // ── Calcul du countdown (années / mois / jours restants) ──────
+    // ── Countdown ─────────────────────────────────────────────────
     function computeCountdown(deadline) {
-      const now = new Date();
-      if (now >= deadline) {
-        return { annees: 0, mois: 0, jours: 0, depasse: true };
-      }
-
-      // Différence en années et mois par arithmétique calendaire
-      let annees = deadline.getFullYear() - now.getFullYear();
-      let mois   = deadline.getMonth()    - now.getMonth();
-      let jours  = deadline.getDate()     - now.getDate();
-
+      var now = new Date();
+      if (now >= deadline) return { annees: 0, mois: 0, jours: 0, depasse: true };
+      var annees = deadline.getFullYear() - now.getFullYear();
+      var mois   = deadline.getMonth()    - now.getMonth();
+      var jours  = deadline.getDate()     - now.getDate();
       if (jours < 0) {
         mois--;
-        // Nombre de jours dans le mois précédent la deadline
-        const prevMonth = new Date(deadline.getFullYear(), deadline.getMonth(), 0);
+        var prevMonth = new Date(deadline.getFullYear(), deadline.getMonth(), 0);
         jours += prevMonth.getDate();
       }
-      if (mois < 0) {
-        annees--;
-        mois += 12;
-      }
-
-      return { annees, mois, jours, depasse: false };
+      if (mois < 0) { annees--; mois += 12; }
+      return { annees: annees, mois: mois, jours: jours, depasse: false };
     }
 
-    // ── Estimation subside (heuristique transparente) ──────────────
-    function estimateSubside(sre, chauffage) {
-      /**
-       * Barème INDICATIF (estimation Batiscan, non contractuel) :
-       *  - Enveloppe thermique  : CHF 80 / m² (min) à CHF 140 / m² (max)
-       *    Surface plafonnée à 1'200 m² pour le calcul
-       *  - Remplacement chauffage fossile (mazout / gaz) :
-       *    +CHF 8'000 (min) à +CHF 15'000 (max) — forfait indicatif
-       * Source : barèmes indicatifs Programme Bâtiments + SEVEN Vaud, 2025.
-       */
-      const srePlafonee = Math.min(sre, 1200);
-
-      const enveloppeMin = srePlafonee * 80;
-      const enveloppeMax = srePlafonee * 140;
-
-      let chauffageMin = 0;
-      let chauffageMax = 0;
-
-      const fossilType = (chauffage === 'fioul' || chauffage === 'gaz');
-      if (fossilType) {
-        chauffageMin = 8000;
-        chauffageMax = 15000;
-      }
-
-      const totalMin = enveloppeMin + chauffageMin;
-      const totalMax = enveloppeMax + chauffageMax;
-
-      return {
-        totalMin,
-        totalMax,
-        enveloppeMin,
-        enveloppeMax,
-        chauffageMin,
-        chauffageMax,
-        hasFossil: fossilType,
-      };
-    }
-
-    // ── Libellé de l'agent énergétique ────────────────────────────
-    function chauffageLabel(val) {
-      const labels = {
-        fioul: 'Mazout / Fioul',
-        gaz:   'Gaz naturel',
-        pac:   'Pompe à chaleur',
-        bois:  'Bois / Pellets',
-        elec:  'Électrique direct',
-        cad:   'CAD / Réseau de chaleur',
-      };
-      return labels[val] || val;
-    }
-
-    // ── Travaux prioritaires (heuristique) ────────────────────────
-    function buildTravaux(sre, chauffage, annee) {
-      /**
-       * Ordre de priorité déduit des entrées :
-       *  1. Chauffage fossile → remplacement production chaleur (priorité absolue)
-       *  2. Bâtiment ancien (< 1990) → isolation enveloppe
-       *  3. Bâtiment très ancien (< 1970) → fenêtres & ponts thermiques
-       *  4. Électrique direct → pompe à chaleur (haute prio quand pas fossile)
-       *  5. Grande surface (> 750 m²) → gestion technique du bâtiment (GTB)
-       */
-      const travaux = [];
-      let rang = 1;
-
-      const fossilType = (chauffage === 'fioul' || chauffage === 'gaz');
-      const ancienPre90 = annee && annee < 1990;
-      const treAncien   = annee && annee < 1970;
-
-      if (fossilType) {
-        travaux.push({
-          rang: rang++,
-          titre: 'Remplacement de la production de chaleur fossile',
-          detail: `Votre chauffage au ${chauffageLabel(chauffage)} est ciblé en priorité par la LVLEne. Passage à une pompe à chaleur, au bois ou au raccordement CAD préconisé.`,
-        });
-      }
-
-      if (ancienPre90) {
-        travaux.push({
-          rang: rang++,
-          titre: 'Isolation de l\'enveloppe (toiture, façades)',
-          detail: 'Un bâtiment antérieur à 1990 présente généralement une enveloppe sous-isolée. L\'isolation de la toiture et des façades est le levier le plus rentable sur la durée.',
-        });
-      }
-
-      if (treAncien) {
-        travaux.push({
-          rang: rang++,
-          titre: 'Remplacement des fenêtres et correction des ponts thermiques',
-          detail: 'Les menuiseries simples ou à double vitrage pré-1990 génèrent d\'importantes pertes calorifiques. Remplacement en triple vitrage recommandé.',
-        });
-      }
-
-      if (chauffage === 'elec') {
-        travaux.push({
-          rang: rang++,
-          titre: 'Remplacement du chauffage électrique direct par une pompe à chaleur',
-          detail: 'Le chauffage électrique direct est très énergivore. Son remplacement par une PAC réduit la consommation d\'électricité de 60 à 70 %.',
-        });
-      }
-
-      if (sre > 750) {
-        travaux.push({
-          rang: rang++,
-          titre: 'Mise en place d\'une gestion technique du bâtiment (GTB)',
-          detail: 'Pour une surface > 750 m², l\'installation d\'un système GTB (régulation automatisée) est souvent exigée ou fortement subventionnée.',
-        });
-      }
-
-      // Si pas assez de travaux identifiés, ajouter un générique
-      if (travaux.length === 0) {
-        travaux.push({
-          rang: rang++,
-          titre: 'Audit énergétique CECB+ complet',
-          detail: 'Première étape indispensable pour identifier les axes d\'assainissement prioritaires et constituer le dossier de subvention.',
-        });
-      }
-
-      if (travaux.length < 2) {
-        travaux.push({
-          rang: rang++,
-          titre: 'Audit énergétique CECB+ et plan d\'assainissement',
-          detail: 'Le dossier CECB+ est la base de tout dossier de subvention cantonal. Il documente l\'état initial et le programme de travaux.',
-        });
-      }
-
-      // Limiter à 4 postes max
-      return travaux.slice(0, 4);
-    }
-
-    // ── Lancement du countdown live ───────────────────────────────
-    function startCountdown(deadline) {
+    function startCountdown(deadline, labelTxt) {
       if (countdownInterval) clearInterval(countdownInterval);
+      document.getElementById('deadline-date').textContent = '1er janvier ' + deadline.getFullYear();
+      document.getElementById('deadline-label').textContent = labelTxt;
 
       function update() {
-        const cd = computeCountdown(deadline);
-        document.getElementById('cd-annees').textContent = cd.depasse ? '0' : cd.annees;
-        document.getElementById('cd-mois').textContent   = cd.depasse ? '0' : cd.mois;
-        document.getElementById('cd-jours').textContent  = cd.depasse ? '0' : cd.jours;
-
+        var cd = computeCountdown(deadline);
+        document.getElementById('cd-annees').textContent = cd.annees;
+        document.getElementById('cd-mois').textContent   = cd.mois;
+        document.getElementById('cd-jours').textContent  = cd.jours;
         if (!cd.depasse) {
-          // Calcul du total de jours restants pour le message
-          const msRestants = deadline - new Date();
-          const joursTotal = Math.ceil(msRestants / (1000 * 60 * 60 * 24));
-          const tictac = document.getElementById('tictac-msg');
-          tictac.innerHTML = `Soit <strong>${joursTotal.toLocaleString('fr-CH')}&nbsp;jours</strong> pour atteindre la conformité.`;
+          var joursTotal = Math.ceil((deadline - new Date()) / 86400000);
+          document.getElementById('tictac-msg').innerHTML =
+            'Soit <strong>' + joursTotal.toLocaleString('fr-CH') + ' jours</strong> pour vous mettre en conformité.';
+        } else {
+          document.getElementById('tictac-msg').textContent = '';
         }
       }
-
       update();
       countdownInterval = setInterval(update, 1000);
     }
 
-    // ── Affichage des résultats ────────────────────────────────────
-    function afficherResultats(sre, chauffage, annee, adresse) {
+    // ── Rendu ─────────────────────────────────────────────────────
+    function afficher(d) {
+      var items = buildRoadmap(d);
 
-      // 1. Bloc Concerné
-      const adresseDisplay = document.getElementById('address-display');
-      if (adresse.trim()) {
-        adresseDisplay.textContent = ' · ' + adresse.trim();
+      // 1. Synthèse
+      var synth = buildSynth(d, items);
+      document.getElementById('synth-icon').textContent = synth.icon;
+      document.getElementById('synth-title').textContent = synth.title;
+      var detail = synth.detail;
+      if (d.commune) detail += ' Pensez à vérifier les aides propres à la commune de ' + d.commune + '.';
+      document.getElementById('synth-detail').textContent = detail;
+
+      // 2. Feuille de route
+      var listEl = document.getElementById('roadmap-list');
+      listEl.innerHTML = items.map(function (it) {
+        var cls = it.info ? 'roadmap-item info' : 'roadmap-item';
+        var leadBadge = it.lead ? '<span class="roadmap-lead">Batiscan</span>' : '';
+        return '<li class="' + cls + '">' +
+                 '<div class="roadmap-year"><span class="y">' + it.badge + '</span><span class="lbl">' + it.lbl + '</span></div>' +
+                 '<div class="roadmap-body"><strong>' + it.titre + '</strong><p>' + it.detail + '</p>' +
+                   '<span class="roadmap-source">' + it.source + '</span>' + leadBadge +
+                 '</div>' +
+               '</li>';
+      }).join('');
+
+      // 3. Prochaine échéance (1re obligation réelle datée)
+      var horloge = document.getElementById('bloc-horloge');
+      var real = items.filter(function (i) { return !i.info && i.year < 9000; });
+      if (real.length) {
+        var next = real[0];
+        var yr = Math.ceil(next.year); // gère le -0.1 du CECB-au-remplacement
+        horloge.hidden = false;
+        startCountdown(new Date(yr + '-01-01T00:00:00'), next.titre);
       } else {
-        adresseDisplay.textContent = '';
+        horloge.hidden = true;
+        if (countdownInterval) clearInterval(countdownInterval);
       }
 
-      // 2. Bloc Horloge
-      const deadline = getDeadline(sre);
-      const year = deadline.getFullYear();
-      document.getElementById('deadline-date').textContent =
-        '1er janvier ' + year;
-      document.getElementById('deadline-label').textContent =
-        sre > 750
-          ? 'Échéance SRE > 750 m² (grande surface)'
-          : 'Échéance SRE ≤ 750 m² (petite surface)';
-      startCountdown(deadline);
+      // 4. Aides
+      document.getElementById('subside-detail').innerHTML = buildSubsides(d);
 
-      // 3. Bloc Subside
-      const sub = estimateSubside(sre, chauffage);
-      document.getElementById('subside-range').textContent =
-        'CHF ' + formatCHF(sub.totalMin) + ' – ' + formatCHF(sub.totalMax);
-
-      const detailEl = document.getElementById('subside-detail');
-      let detailHTML = `
-        <p><strong>Décomposition indicative :</strong></p>
-        <ul>
-          <li>Assainissement enveloppe (isolation toiture / façades) :
-              CHF&nbsp;${formatCHF(sub.enveloppeMin)} – ${formatCHF(sub.enveloppeMax)}
-              <em>(~&nbsp;CHF&nbsp;80–140/m², SRE plafonnée à 1&#8239;200&nbsp;m²)</em>
-          </li>`;
-      if (sub.hasFossil) {
-        detailHTML += `
-          <li>Bonus remplacement chauffage fossile (${chauffageLabel(chauffage)}) :
-              CHF&nbsp;${formatCHF(sub.chauffageMin)} – ${formatCHF(sub.chauffageMax)}
-              <em>(forfait indicatif programme SEVEN/Programme Bâtiments)</em>
-          </li>`;
+      // CTA contextuel
+      if (d.cecb === 'non') {
+        document.getElementById('cta-title').textContent = 'Première étape : votre CECB';
+      } else {
+        document.getElementById('cta-title').innerHTML = 'Passer à l’action&nbsp;?';
+        document.getElementById('cta-lede').textContent =
+          'Un CECB+ chiffre les scénarios de rénovation et constitue le dossier de subvention. C’est le sésame pour avancer sereinement.';
       }
-      detailHTML += `</ul>`;
-      detailEl.innerHTML = detailHTML;
 
-      // 4. Bloc Travaux
-      const travaux = buildTravaux(sre, chauffage, annee);
-      const listEl  = document.getElementById('travaux-list');
-      const classMap = ['p1', 'p2', 'p3', 'p4'];
-      listEl.innerHTML = travaux.map((t, i) => `
-        <li class="travaux-item">
-          <div class="travaux-rank ${classMap[i] || 'p4'}" aria-label="Priorité ${t.rang}">P${t.rang}</div>
-          <div class="travaux-content">
-            <strong>${t.titre}</strong>
-            <span>${t.detail}</span>
-          </div>
-        </li>
-      `).join('');
-
-      // Révéler les résultats avec animation
       resultsEl.classList.add('visible');
-
-      // Scroll doux vers les résultats
-      setTimeout(() => {
+      setTimeout(function () {
         resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 80);
     }
 
-    // ── Listener bouton ────────────────────────────────────────────
+    // ── Listeners ─────────────────────────────────────────────────
     btnAnalyser.addEventListener('click', function () {
       if (!validate()) {
-        // Scroller vers la première erreur
-        const firstError = document.querySelector('.has-error input, .has-error select');
-        if (firstError) {
-          firstError.focus();
-          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+        var firstError = document.querySelector('.has-error input, .has-error select');
+        if (firstError) { firstError.focus(); firstError.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         return;
       }
-
-      const sre      = parseFloat(document.getElementById('sre').value);
-      const chauffage = document.getElementById('chauffage').value;
-      const anneeVal  = document.getElementById('annee').value;
-      const annee     = anneeVal ? parseInt(anneeVal, 10) : null;
-      const adresse   = document.getElementById('adresse').value;
-
-      afficherResultats(sre, chauffage, annee, adresse);
+      var caVal = document.getElementById('chauffage-annee').value;
+      afficher({
+        commune: document.getElementById('commune').value.trim(),
+        annee: parseInt(document.getElementById('annee').value, 10),
+        chauffage: document.getElementById('chauffage').value,
+        chauffageAnnee: caVal ? parseInt(caVal, 10) : null,
+        sre: parseFloat(document.getElementById('sre').value),
+        cecb: document.getElementById('cecb').value
+      });
     });
 
-    // ── Effacer l'erreur quand l'utilisateur modifie un champ ─────
-    document.getElementById('sre').addEventListener('input', function () {
-      fgSre.classList.remove('has-error');
+    ['annee', 'sre', 'chauffage-annee'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function () {
+        var fg = this.closest('.form-group');
+        if (fg) fg.classList.remove('has-error');
+      });
     });
-    document.getElementById('chauffage').addEventListener('change', function () {
-      fgChauffage.classList.remove('has-error');
-    });
-    document.getElementById('annee').addEventListener('input', function () {
-      fgAnnee.classList.remove('has-error');
-    });
+    document.getElementById('chauffage').addEventListener('change', function () { FG.chauffage.classList.remove('has-error'); });
+    document.getElementById('cecb').addEventListener('change', function () { FG.cecb.classList.remove('has-error'); });
   </script>
 </body>
 </html>
